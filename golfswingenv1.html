@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Golf Swing Customizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f0f8ff;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #eafaf1;
+      border-left: 5px solid #2ecc71;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Customize Your Golf Swing</h2>
+
+  <div id="form-section">
+    <label for="height">Your Height (in feet and inches):</label>
+    <input type="text" id="height" placeholder="e.g., 5'10">
+
+    <label for="hand">Dominant Hand:</label>
+    <select id="hand">
+      <option value="right">Right</option>
+      <option value="left">Left</option>
+    </select>
+
+    <label for="swingSpeed">Swing Speed (mph):</label>
+    <input type="number" id="swingSpeed" placeholder="e.g., 90">
+
+    <label for="struggle">Most difficult shot (e.g., slice, hook, chip):</label>
+    <input type="text" id="struggle" placeholder="e.g., slice">
+
+    <button onclick="generateInstructions()">Next</button>
+  </div>
+
+  <div id="result" style="display:none;"></div>
+</div>
+
+<script>
+function generateInstructions() {
+  const height = document.getElementById("height").value.trim();
+  const hand = document.getElementById("hand").value;
+  const swingSpeed = parseInt(document.getElementById("swingSpeed").value);
+  const struggle = document.getElementById("struggle").value.trim().toLowerCase();
+
+  let tips = "";
+
+  // General tips
+  tips += `<strong>Height:</strong> At ${height}, make sure your posture is athletic — slight bend in the knees, back straight, and hands naturally hanging over the knees.<br><br>`;
+
+  // Handedness
+  if (hand === "right") {
+    tips += `<strong>Grip:</strong> Use a neutral grip with your left hand leading and your right hand supporting underneath. Make sure your right thumb rests comfortably.<br><br>`;
+  } else {
+    tips += `<strong>Grip:</strong> As a left-handed golfer, reverse the grip — right hand leads, left hand supports. Focus on wrist control in the backswing.<br><br>`;
+  }
+
+  // Swing speed
+  if (swingSpeed < 80) {
+    tips += `<strong>Swing Speed:</strong> Since your swing is slower, focus on a smooth tempo and full shoulder rotation to generate more power.<br><br>`;
+  } else if (swingSpeed >= 80 && swingSpeed <= 100) {
+    tips += `<strong>Swing Speed:</strong> Great balance of speed and control! Focus on your transition from backswing to downswing for optimal timing.<br><br>`;
+  } else {
+    tips += `<strong>Swing Speed:</strong> With a fast swing, ensure your tempo is not rushed. Use your hips to lead the downswing and maintain balance.<br><br>`;
+  }
+
+  // Struggle-based advice
+  if (struggle.includes("slice")) {
+    tips += `<strong>Problem:</strong> For slicing, check your grip — it may be too weak. Try strengthening your lead hand and ensure your clubface is square at impact.<br><br>`;
+  } else if (struggle.includes("hook")) {
+    tips += `<strong>Problem:</strong> For hooks, reduce wrist action and keep your backswing on a flatter plane. A more neutral grip can help.<br><br>`;
+  } else if (struggle.includes("chip")) {
+    tips += `<strong>Problem:</strong> For chipping, focus on keeping your hands ahead of the clubface and minimize wrist movement. Practice short strokes with a pitching wedge.<br><br>`;
+  } else {
+    tips += `<strong>Tip:</strong> Practice with alignment sticks and record your swing. Small corrections make a huge difference over time.<br><br>`;
+  }
+
+  // Show result
+  const resultDiv = document.getElementById("result");
+  resultDiv.innerHTML = `<h3>Your Custom Swing Instructions:</h3><p>${tips}</p>`;
+  resultDiv.style.display = "block";
+
+  // Hide form
+  document.getElementById("form-section").style.display = "none";
+}
+</script>
+
+</body>
+</html>
